@@ -48,6 +48,10 @@ From the image above, mobs slightly far away will tick once every 2 ticks, while
 This optimization is completely unnoticeable for the naked eye, unless you intentionally create the appropriate conditions. \
 However, it will be noticeable for mob farms and your console when Villagers drown.
 
+<div align="center">
+<img src="https://github.com/SerlithNetwork/Puffernot/blob/ver/1.21.6/assets/pufferfish-dab.gif?raw=true" />
+</div>
+
 #### Possible fixes
 It is possible to prevent mobs from drowning if an additional validation (LivingEntity#wasInWater) is made before skipping the Brain tick on every non-aquatic entity with a Brain. \
 This goes against the original Pufferfish patch so it won't be fixed here, feel free to make a fork and edit [the patch](https://github.com/SerlithNetwork/Puffernot/blob/ver/1.21.6/pufferfish-server/minecraft-patches/features/0010-Pufferfish-Dynamic-Activation-Of-Brain.patch). \
