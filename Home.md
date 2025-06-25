@@ -7,12 +7,17 @@ https://docs.pufferfish.host/setup/pufferfish-fork-configuration/ \
 Pufferfish inherited some of its patches from Airplane, while it is no longer around, its documentation explains in a bit more detail some of its features: \
 https://blog.airplane.gg/about/
 
-## A few notes
+## A few notes before starting
 As a server owner, you should be aware of the of the features the software you're running has and the effects it has on gameplay. \
 Please, read this guide consciously to understand what are you enabling and how to toggle on/off features you need or don't, or features that modify negatively the gameplay in your server. \
 Keep in mind that, not all optimizations come freely and require to change gameplay. \
 At the end of the end of this guide, I expect you to be a little bit familiar with the configurations that do have an impact on gameplay, which side-effects they have and the consequences. \
-Remember that not all non-vanilla behaviors are "evil", most players won't notice any difference or the situations where those become relevant are rare, hard to pull off and/or just worth for the performance increase.
+
+> [!TIP]
+> Remember that not all non-vanilla behaviors are "evil", most players won't notice any difference or the situations where those become relevant are rare, hard to pull off and/or just worth for the performance increase. \
+> Pufferfish is known for keeping a smooth gameplay without completely compromising the core mechanics. \
+> You might've been using the original Pufferfish for years, completely unaware of the side-effects up until now! \
+> That's how unnoticeable the side-effects are!
 
 ## Configuration
 
