@@ -84,7 +84,8 @@ Besides mobs in the wilderness, there are few-to-no scenarios where players will
 Original guide: https://blog.airplane.gg/flare-tutorial/ \
 One of the signature features of both Airplane and Pufferfish. \
 Flare is Airplane's async profiler, similar to spark but focused on analyzing the impact in performance in multiple threads. \
-Flare has always been one of the selling points (paywalled) of both Airplane and Pufferfish, which only [Pufferfish Host's instance](https://flare.pufferfish.host/) remains to this day.
+Flare has always been one of the selling points (paywalled) of both Airplane and Pufferfish, which only [Pufferfish Host's instance](https://flare.pufferfish.host/) remains to this day. \
+If you have access to a Flare instance, you might want to add `-XX:+UnlockDiagnosticVMOptions` and `-XX:+DebugNonSafepoints` to your startup flags to improve profile accuracy.
 
 #### Details
 1. `flare.url` The url at which the profiler will send its data and create a web report that you can open in the browser, similar to spark.
