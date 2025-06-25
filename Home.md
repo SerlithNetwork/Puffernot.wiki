@@ -115,7 +115,7 @@ Speeds up the server a little after a lagspike, helps to keep up the tps count a
 Allows using End Crystals to respawn the Ender Dragon. \
 This patch was specifically made for servers that have end-crystal fights in the end dimension, since every crystal placed there will pointlessly try to respawn the dragon with no success, which is an expensive operation (EndDragonFight#tryRespawn).
 
-### 🛡️ Sentry: `sentry.dsn`
+### 🛡️ Sentry: `sentry-dsn`
 [Sentry](https://sentry.io/) is an application monitoring software that is built-in into Pufferfish. \
 Pufferfish will send Log4j logs above `WARN` level (`ERROR` and `SEVERE`) to Sentry with additional information, which can provide you and your developers some insight on the what could've caused the error. \
 Keeps track of when the error happened, links to past errors to help you classify it as incident or problem, optionally notify you vía e-mail when an error occurred and much more. Overall, an amazing tool to have in your server.
