@@ -1,25 +1,32 @@
 # Welcome to the Puffernot wiki!
 
-As with the official Pufferfish project, you can configure it in the `pufferfish.yml` file found in the same directory as the server jar!
+Similar to the official Pufferfish project, you can configure it in the `pufferfish.yml` file found in the same directory as the server jar!
 
 Before starting, you might want to give the official configuration guide a look: \
 https://docs.pufferfish.host/setup/pufferfish-fork-configuration/ \
 Pufferfish inherited some of its patches from Airplane, while it is no longer around, its documentation explains in a bit more detail some of its features: \
 https://blog.airplane.gg/about/
 
+## A few notes
+As a server owner, you should be aware of the of the features the software you're running has and the effects it has on gameplay. \
+Please, read this guide consciously to understand what are you enabling and how to toggle on/off features you need or don't, or features that modify negatively the gameplay in your server. \
+Keep in mind that, not all optimizations come freely and require to change gameplay. \
+At the end of the end of this guide, I expect you to be a little bit familiar with the configurations that do have an impact on gameplay, which side-effects they have and the consequences. \
+Remember that not all non-vanilla behaviors are "evil", most players won't notice any difference or the situations where those become relevant are rare, hard to pull off and/or just worth for the performance increase.
+
 ## Configuration
 
-### 1. Books: `enable-books`
+### 📖 Books: `enable-books`
 Allows every user to write books, its main purpose is to allow servers sensitive to duping exploits to prevent book-related exploits. \
 At the time this patch was created, most of the duping exploits were (and some still are) centered around books.
 
-### 2. Suffocation optimization `enable-suffocation-optimization`
+### 🟫 Suffocation optimization: `enable-suffocation-optimization`
 Instead of checking if entities are being suffocated, this patch prevents the server from checking for suffocation every tick. \
 Part of the suffocation check (LivingEntity#isInWall) is very expensive and completely pointless most of the time, since living entities are completely invulnerable for a while after getting damaged. \
 This config allows the server to skip the ticks where the entity might be invulnerable, its completely unnoticeable but a toggle was provided in case the slight difference from vanilla (<1%) is not desirable. \
 This patch does not affect the Wither.
 
-### 3. Async Mob Spawning: `enable-async-mob-spawning`
+### 🧵 Async Mob Spawning: `enable-async-mob-spawning`
 One of the signature features of both Airplane and Pufferfish. \
 It offloads part of the mob spawning process into a different thread.
 
@@ -28,7 +35,10 @@ It offloads part of the mob spawning process into a different thread.
 
 Ticks take 0.05 second, so the difference is not noticeable for the human eye, nor for automated farms.
 
-### 4. Dynamic Activation of Brain: `dab`
+### 🏹 Projectiles: `projectile`
+General projectile optimizations.
+
+### 🧠 Dynamic Activation of Brain: `dab`
 Original guide: https://blog.airplane.gg/dear-configuration/ \
 One of the signature features of both Airplane and Pufferfish. \
 DAB or DEAR (Dynamic Entity Activation Range) is a feature similar in concept to [LOD](https://en.wikipedia.org/wiki/Level_of_detail_(computer_graphics)) in game development, but used to limit the amount of Brain activations for every mob (that has one) depending of their relative distance to the player. \
@@ -57,18 +67,51 @@ It is possible to prevent mobs from drowning if an additional validation (Living
 This goes against the original Pufferfish patch so it won't be fixed here, feel free to make a fork and edit [the patch](https://github.com/SerlithNetwork/Puffernot/blob/ver/1.21.6/pufferfish-server/minecraft-patches/features/0010-Pufferfish-Dynamic-Activation-Of-Brain.patch). \
 Besides mobs in the wilderness, there are few-to-no scenarios where players will keep their Villagers floating in deep enough water for them to drown, so there's no real reason to fix it and lose some performance.
 
-### 5. Flare `flare`
+#### Details
+1. `start-distance` the distance (in blocks) at which entities within this range will tick normally, any entity outside this range will start to be affected by DEAR.
+2. `max.tick.freq` how often the furthest entity will tick its Brain or AI goals. No entities will tick slower than this. Lower values will make the entity tick faster, higher will tick slower.
+3. `activation-dist-mod` how much the distance affects the tick frequency, lower values will make frequency decrease, higher will make it increase. The frequency will not exceed `max.tick.freq`.
+4. `blacklisted-entities` a list of entities that will not be affected by DEAR, adding "minecraft:villager" will make villagers unaffected.
+
+### ✈️ Flare `flare`
 Original guide: https://blog.airplane.gg/flare-tutorial/ \
 One of the signature features of both Airplane and Pufferfish. \
 Flare is Airplane's async profiler, similar to spark but focused on analyzing the impact in performance in multiple threads. \
 Flare has always been one of the selling points (paywalled) of both Airplane and Pufferfish, which only [Pufferfish Host's instance](https://flare.pufferfish.host/) remains to this day.
 
-### 6. Method profiler: `misc.disable-method-profiler`
+#### Details
+1. `flare.url` The url at which the profiler will send its data and create a web report that you can open in the browser, similar to spark.
 
-### 7. Inactive goal selector throttle: `inactive-goal-selector-throttle`
+### ⏱️ Method profiler: `misc.disable-method-profiler`
+Minecraft, by default, has a built-in profiler, which can take a little bit of execution time. \
+This option allows you to disable 
 
-### 8. Tps Catchup: `tps-catchup`
+### ❌ Inactive goal selector throttle: `inactive-goal-selector-throttle`
+Throttles the AI goal selector when the entity is not active, which can improve performance a little.
 
-### 9. End Crystal Respawn: `allow-end-crystal-respawn`
+#### Side effects
+1. Entities might take a bit to react
+
+This optimization is completely unnoticeable for the naked eye
+
+### 💨 Tps Catchup: `tps-catchup`
+Speeds up the server a little after a lagspike, helps to keep up the tps count at 20.0
+
+#### Side effects
+1. Mobs can also speed-up after said lagspike
+
+### 🔮 End Crystal Respawn: `allow-end-crystal-respawn`
 Allows using End Crystals to respawn the Ender Dragon. \
 This patch was specifically made for servers that have end-crystal fights in the end dimension, since every crystal placed there will pointlessly try to respawn the dragon with no success, which is an expensive operation (EndDragonFight#tryRespawn).
+
+### 🛡️ Sentry: `sentry.dsn`
+[Sentry](https://sentry.io/) is an application monitoring software that is built-in into Pufferfish. \
+Pufferfish will send Log4j logs above `WARN` level (`ERROR` and `SEVERE`) to Sentry with additional information, which can provide you and your developers some insight on the what could've caused the error. \
+Keeps track of when the error happened, links to past errors to help you classify it as incident or problem, optionally notify you vía e-mail when an error occurred and much more. Overall, an amazing tool to have in your server.
+
+<div align="center">
+
+![image](https://github.com/user-attachments/assets/d9f56562-aa0b-472a-a986-2dab122f797c)
+
+</div>
+
