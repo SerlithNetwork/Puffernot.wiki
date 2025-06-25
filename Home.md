@@ -41,10 +41,7 @@ It offloads part of the mob spawning process into a different thread.
 Ticks take 0.05 second, so the difference is not noticeable for the human eye, nor for automated farms.
 
 ### 🏹 Projectiles: `projectile`
-Configurations for chunk-loading by projectiles, allows to control the limit of chunks a projectile can load per-tick, by both limiting the loading and deleting the projectile.
-
-#### Side effects
-At the moment of writing this, I haven't tested it myself, but this optimization, besides arrows, fishing hooks, fireworks, etc. It  _should_ affect Tridents as well.
+Configurations for chunk-loading by projectiles, allows to control the limit of chunks a projectile can load per-tick, by both limiting the projectile movement or discarding it.
 
 #### Details
 1. `projectile.max-loads-per-tick` Amount of chunks that are allowed to be loaded by projectiles in a single tick, if exceeded projectiles won't keep moving forward.
