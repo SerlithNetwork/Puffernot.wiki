@@ -36,7 +36,14 @@ It offloads part of the mob spawning process into a different thread.
 Ticks take 0.05 second, so the difference is not noticeable for the human eye, nor for automated farms.
 
 ### 🏹 Projectiles: `projectile`
-General projectile optimizations.
+Configurations for chunk-loading by projectiles, allows to control the limit of chunks a projectile can load per-tick, by both limiting the loading and deleting the projectile.
+
+#### Side effects
+At the moment of writing this, I haven't tested it myself, but this optimization, besides arrows, fishing hooks, fireworks, etc. It  _should_ affect Tridents as well.
+
+#### Details
+1. `projectile.max-loads-per-tick` Amount of chunks that are allowed to be loaded by projectiles in a single tick, if exceeded projectiles won't keep moving forward.
+2. `projectile.max-loads-per-projectile` Amount of chunks a projectile can load before being deleted
 
 ### 🧠 Dynamic Activation of Brain: `dab`
 Original guide: https://blog.airplane.gg/dear-configuration/ \
@@ -68,10 +75,10 @@ This goes against the original Pufferfish patch so it won't be fixed here, feel 
 Besides mobs in the wilderness, there are few-to-no scenarios where players will keep their Villagers floating in deep enough water for them to drown, so there's no real reason to fix it and lose some performance.
 
 #### Details
-1. `start-distance` the distance (in blocks) at which entities within this range will tick normally, any entity outside this range will start to be affected by DEAR.
-2. `max.tick.freq` how often the furthest entity will tick its Brain or AI goals. No entities will tick slower than this. Lower values will make the entity tick faster, higher will tick slower.
-3. `activation-dist-mod` how much the distance affects the tick frequency, lower values will make frequency decrease, higher will make it increase. The frequency will not exceed `max.tick.freq`.
-4. `blacklisted-entities` a list of entities that will not be affected by DEAR, adding "minecraft:villager" will make villagers unaffected.
+1. `dab.start-distance` the distance (in blocks) at which entities within this range will tick normally, any entity outside this range will start to be affected by DEAR.
+2. `dab.max.tick.freq` how often the furthest entity will tick its Brain or AI goals. No entities will tick slower than this. Lower values will make the entity tick faster, higher will tick slower.
+3. `dab.activation-dist-mod` how much the distance affects the tick frequency, lower values will make frequency decrease, higher will make it increase. The frequency will not exceed `max.tick.freq`.
+4. `dab.blacklisted-entities` a list of entities that will not be affected by DEAR, adding "minecraft:villager" will make villagers unaffected.
 
 ### ✈️ Flare `flare`
 Original guide: https://blog.airplane.gg/flare-tutorial/ \
@@ -81,10 +88,11 @@ Flare has always been one of the selling points (paywalled) of both Airplane and
 
 #### Details
 1. `flare.url` The url at which the profiler will send its data and create a web report that you can open in the browser, similar to spark.
+2. `web-services.token` The flare token used to access your Flare instance.
 
-### ⏱️ Method profiler: `misc.disable-method-profiler`
+### ⏱️ Method profiler: `disable-method-profiler`
 Minecraft, by default, has a built-in profiler, which can take a little bit of execution time. \
-This option allows you to disable 
+This option allows you to disable said profiler to save this time, since it's not something you'd use in production.
 
 ### ❌ Inactive goal selector throttle: `inactive-goal-selector-throttle`
 Throttles the AI goal selector when the entity is not active, which can improve performance a little.
