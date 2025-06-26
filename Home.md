@@ -11,7 +11,7 @@ https://blog.airplane.gg/about/
 As a server owner, you should be aware of the of the features the software you're running has and the effects it has on gameplay. \
 Please, read this guide consciously to understand what are you enabling and how to toggle on/off features you need or don't, or features that modify negatively the gameplay in your server. \
 Keep in mind that, not all optimizations come freely and require to change gameplay. \
-At the end of the end of this guide, I expect you to be a little bit familiar with the configurations that do have an impact on gameplay, which side-effects they have and the consequences. \
+At the end of the end of this guide, I expect you to be a little bit familiar with the configurations that do have an impact on gameplay, which side-effects they have and the consequences.
 
 > [!TIP]
 > Remember that not all non-vanilla behaviors are "evil", most players won't notice any difference or the situations where those become relevant are rare, hard to pull off and/or just worth for the performance increase. \
@@ -36,7 +36,7 @@ One of the signature features of both Airplane and Pufferfish. \
 It offloads part of the mob spawning process into a different thread.
 
 #### Side effects
-1. It can slightly reduce/increase the amount of mobs being spawned in any particular tick
+1. It can slightly reduce/increase the amount of mobs being spawned in any particular tick.
 
 Ticks take 0.05 second, so the difference is not noticeable for the human eye, nor for automated farms.
 
@@ -45,7 +45,7 @@ Configurations for chunk-loading by projectiles, allows to control the limit of 
 
 #### Details
 1. `projectile.max-loads-per-tick` Amount of chunks that are allowed to be loaded by projectiles in a single tick, if exceeded projectiles won't keep moving forward.
-2. `projectile.max-loads-per-projectile` Amount of chunks a projectile can load before being deleted
+2. `projectile.max-loads-per-projectile` Amount of chunks a projectile can load before being deleted.
 
 ### 🧠 Dynamic Activation of Brain: `dab`
 Original guide: https://blog.airplane.gg/dear-configuration/ \
@@ -119,7 +119,7 @@ The profiler code remains there, but will not do anything
 Throttles the AI goal selector when the entity is not active, which can improve performance a little.
 
 #### Side effects
-1. Entities might take a bit to react
+1. Entities might take a bit to react.
 
 This optimization is completely unnoticeable for the naked eye
 
@@ -127,7 +127,7 @@ This optimization is completely unnoticeable for the naked eye
 Speeds up the server a little after a lagspike, helps to keep up the tps count at 20.0
 
 #### Side effects
-1. Mobs can also speed-up after said lagspike
+1. Mobs can also speed-up after said lagspike.
 
 ### 🔮 End Crystal Respawn: `allow-end-crystal-respawn`
 Allows using End Crystals to respawn the Ender Dragon. \
