@@ -56,9 +56,12 @@ Despite its name, DAB also limits goal targeting and path finding decisions of m
 
 <div align="center">
 <img src="https://blog.airplane.gg/static/79036e3d9d743fce4fbd3b0b9c6acda5/7330c/index.webp" width=800 height=325 />
-</div>
 
-From the image above, mobs slightly far away will tick once every 2 ticks, while mobs in the background will tick once every 16 ticks.
+<p>
+Mobs slightly far away will tick once every 2 ticks, then 4 ticks, and the furthest ones once every 16 ticks
+</p>
+
+</div>
 
 #### Side effects
 1. Mob farms that require mobs to move themselves to fall into a trap (like Creeper farms) will reduce their output if players are not close to the farm.
@@ -96,6 +99,16 @@ If you have access to a Flare instance, you might want to add `-XX:+UnlockDiagno
 ### ⏱️ Method profiler: `disable-method-profiler`
 Minecraft, by default, has a built-in profiler, which can take a little bit of execution time. \
 This option allows you to disable said profiler to save this time, since it's not something you'd use in production.
+
+<div align="center">
+
+![image](https://github.com/user-attachments/assets/f632f41b-3a9b-4935-96b4-a00963915a16)
+
+<p>
+The profiler code remains there, but will not do anything
+</p>
+
+</div>
 
 ### ❌ Inactive goal selector throttle: `inactive-goal-selector-throttle`
 Throttles the AI goal selector when the entity is not active, which can improve performance a little.
