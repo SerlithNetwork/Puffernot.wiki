@@ -72,6 +72,11 @@ However, it will be noticeable for mob farms and your console when Villagers dro
 
 <div align="center">
 <img src="https://github.com/SerlithNetwork/Puffernot/blob/ver/1.21.6/assets/pufferfish-dab.gif?raw=true" />
+
+<p>
+Villager only sinks after it's too far away
+</p>
+
 </div>
 
 #### Possible fixes
